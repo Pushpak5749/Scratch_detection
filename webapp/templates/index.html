@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoVision | Scratch & Dent Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Auto<span>Vision</span></h1>
+            <p>Real-time AI Scratch & Dent Detection System</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel glass-card">
+                <h2>Camera Connection</h2>
+                <p>Connect your phone's IP Webcam below to start analyzing live.</p>
+                <div class="input-group">
+                    <input type="text" id="ipAddress" placeholder="e.g. 192.168.1.5:8080" />
+                    <button id="connectBtn" class="btn primary">Connect</button>
+                    <button id="disconnectBtn" class="btn secondary hidden">Disconnect</button>
+                </div>
+                <div id="statusMessage" class="status">Waiting for connection...</div>
+            </div>
+
+            <div class="video-container glass-card" id="videoContainer">
+                <button id="overlayStopBtn" class="overlay-btn hidden">Stop Stream</button>
+                <div class="placeholder-overlay" id="placeholderOverlay">
+                    <div class="pulse-ring"></div>
+                    <p>No Active Stream</p>
+                </div>
+                <img id="videoFeed" src="" alt="Live Analysis Stream" class="hidden">
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
